@@ -68,6 +68,7 @@ prefersLight.addEventListener('change', () => { if (!localStorage.getItem('lp.th
      either bar grows. */
   html { scroll-padding-top: 150px; scroll-padding-bottom: 120px; }
   body {
+    --topbar-h: 64px;
     zoom: 1.5;
     font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
     font-size: 13px;
@@ -78,11 +79,16 @@ prefersLight.addEventListener('change', () => { if (!localStorage.getItem('lp.th
   }
 
   /* ───────── top bar ───────── */
+  /* Fixed, not sticky. Chrome scrolls a typed-in caret clear of html's
+     scroll-padding-top, and a sticky input always sits inside that strip, so
+     each keystroke would scroll the page and cancel the smooth scroll to the
+     focused card. A fixed element is outside the scroller, so its caret cannot
+     move the page. main's top padding reserves the space it no longer takes. */
   .topbar {
     display: flex; align-items: center; gap: 16px;
-    padding: 14px 28px;
+    height: var(--topbar-h); padding: 0 28px;
     border-bottom: 1px solid var(--border);
-    position: sticky; top: 0;
+    position: fixed; top: 0; left: 0; right: 0;
     background: var(--bg); z-index: 10;
   }
   .clock {
@@ -142,7 +148,7 @@ prefersLight.addEventListener('change', () => { if (!localStorage.getItem('lp.th
        statusline: scroll-padding reserves a strip, but the document still has to
        be able to scroll that far. Keep it comfortably above
        scroll-padding-bottom, remembering this is inside body's zoom. */
-    padding: 32px 28px 180px;
+    padding: calc(var(--topbar-h) + 32px) 28px 180px;
     display: flex; flex-direction: column; gap: 36px;
     max-width: 1100px; margin: 0 auto;
     width: 100%;

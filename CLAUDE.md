@@ -73,6 +73,13 @@ out scaled. And the values are deliberately too large: both bars are fixed-heigh
 by design, over-reserving only parks a card further from the edge, while
 under-reserving hides it. Bump them if a bar grows.
 
+The topbar is `position: fixed`, not `sticky`, and must stay that way. Chrome
+scrolls a typed-in caret clear of `scroll-padding-top`, and an in-flow input
+at the top of the page always sits inside that strip, so every keystroke
+scrolls the document and cancels the smooth scroll to the focused card. A
+fixed element is outside the scroller, so its caret cannot move the page.
+`--topbar-h` sets the bar's height and `main`'s top padding together.
+
 Deleting `zoom` and scaling through a root `font-size` with `rem` units would
 retire this whole section. It is the real fix; nobody has done it.
 
