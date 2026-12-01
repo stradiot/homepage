@@ -601,9 +601,11 @@ const countEl = document.getElementById('count');
 const urlEl   = document.getElementById('focused-url');
 
 // 'nearest' scrolls the least amount that clears both margins, and does
-// nothing when the card is already fully visible.
+// nothing when the card is already fully visible. Instant on purpose: a
+// smooth scroll is abandoned wherever it has reached when any other scroll
+// starts mid-animation, which can leave the card off-screen.
 function scrollFocusedIntoView(node) {
-  node.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  node.scrollIntoView({ block: 'nearest' });
 }
 
 const FS = {
